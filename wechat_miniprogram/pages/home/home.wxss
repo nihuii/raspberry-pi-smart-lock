@@ -1,0 +1,45 @@
+/* pages/home/home.wxss */
+.container {
+  padding: 30rpx;
+}
+
+.status-card {
+  text-align: center;
+  padding: 60rpx 30rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.status-title {
+  font-size: 28rpx;
+  opacity: 0.9;
+  margin-bottom: 20rpx;
+}
+
+.status-value {
+  font-size: 48rpx;
+  font-weight: bold;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+  color: #333;
+}
+
+.btn-primary,
+.btn-danger,
+.btn-secondary {
+  margin-top: 20rpx;
+}
+
+.tips {
+  margin-top: 40rpx;
+  padding: 20rpx;
+  background-color: #fff9e6;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  color: #666;
+  text-align: center;
+}

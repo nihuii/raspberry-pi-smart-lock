@@ -1,0 +1,16 @@
+[Unit]
+Description=Smart Lock System with MQTT
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/smart_lock
+ExecStart=/usr/bin/python3 /home/pi/smart_lock/main_mqtt.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

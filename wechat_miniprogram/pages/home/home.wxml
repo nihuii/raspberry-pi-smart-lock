@@ -1,0 +1,34 @@
+<!--pages/home/home.wxml-->
+<view class="container">
+  <!-- 门锁状态卡片 -->
+  <view class="card status-card">
+    <view class="status-title">当前状态</view>
+    <view class="status-value" style="color: {{statusColor}}">
+      {{lockStatus}}
+    </view>
+  </view>
+
+  <!-- 快速操作 -->
+  <view class="card">
+    <view class="section-title">快速操作</view>
+    <button class="btn-primary" bindtap="handleUnlock">
+      🔓 开锁
+    </button>
+    <button class="btn-danger" bindtap="handleLock">
+      🔒 关锁
+    </button>
+  </view>
+
+  <!-- 高级功能 -->
+  <view class="card">
+    <view class="section-title">高级功能</view>
+    <button class="btn-secondary" bindtap="goToShareKey">
+      🔑 生成临时密钥
+    </button>
+  </view>
+
+  <!-- 说明 -->
+  <view class="tips">
+    <text>💡 提示：请确保树莓派已连接到EMQX Cloud</text>
+  </view>
+</view>

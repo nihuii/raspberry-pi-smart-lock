@@ -1,0 +1,55 @@
+<!--pages/sharekey/sharekey.wxml-->
+<view class="container">
+  <!-- 生成密钥 -->
+  <view class="card">
+    <view class="section-title">生成临时密钥</view>
+
+    <view class="form-item">
+      <text class="label">有效期（分钟）</text>
+      <picker mode="selector" range="{{[1, 5, 10, 30, 60]}}" value="1" bindchange="onExpireChange">
+        <view class="picker">{{expireMinutes}} 分钟</view>
+      </picker>
+    </view>
+
+    <button class="btn-primary" bindtap="generateKey">
+      🔑 生成密钥
+    </button>
+
+    <!-- 显示生成的密钥 -->
+    <view wx:if="{{hasKey}}" class="key-result">
+      <view class="key-title">临时密钥</view>
+      <view class="key-value">{{generatedKey}}</view>
+      <view class="key-expire">有效期至：{{expireTime}}</view>
+
+      <view class="key-actions">
+        <button class="btn-copy" bindtap="copyKey">复制密钥</button>
+        <button class="btn-share" bindtap="shareKey">分享给好友</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 使用密钥开锁（访客使用） -->
+  <view class="card">
+    <view class="section-title">使用密钥开锁</view>
+    <view class="tips-text">如果您收到了别人分享的密钥，请在此输入</view>
+
+    <input
+      class="key-input"
+      placeholder="请输入12位密钥"
+      maxlength="12"
+      bindinput="onKeyInput"
+    />
+
+    <button class="btn-secondary" bindtap="unlockWithKey">
+      🔓 验证并开锁
+    </button>
+  </view>
+
+  <!-- 说明 -->
+  <view class="info-card">
+    <view class="info-title">📌 使用说明</view>
+    <view class="info-item">• 临时密钥仅可使用一次</view>
+    <view class="info-item">• 超过有效期自动失效</view>
+    <view class="info-item">• 适用于访客临时开锁</view>
+  </view>
+</view>

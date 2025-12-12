@@ -1,0 +1,7 @@
+项目文件列表
+1.config.py：全局配置文件（引脚定义、密码、路径）。
+2.keypad.py：矩阵键盘驱动模块。
+3.servo.py：SG90舵机驱动模块。
+4.potentiometer.py：电位器状态监测模块。
+5.face_auth.py：人脸识别模块。
+6.main.py：主程序。
